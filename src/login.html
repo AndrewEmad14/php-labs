@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        .form-group { margin-bottom: 15px; display: flex; align-items: flex-start; }
+        label { width: 120px; font-weight: bold; }
+        input[type="text"], input[type="password"], textarea, select { width: 300px; padding: 5px; }
+        .radio-group, .checkbox-group { display: flex; gap: 15px; flex-wrap: wrap; width: 300px; }
+        .captcha-container { margin-left: 120px; }
+        .buttons { margin-left: 120px; margin-top: 20px; }
+        button { padding: 5px 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+        <form action="index.php" method="POST">
+                <div class="form-group">
+                    <label for="email">email</label>
+                    <input type="text" id="email" name="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password">
+                </div>
+                <button type="submit">login</button>
+        </form>
+</body>
+</html>

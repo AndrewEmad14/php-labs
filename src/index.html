@@ -10,8 +10,8 @@
         input[type="text"], input[type="password"], textarea, select { width: 300px; padding: 5px; }
         .radio-group, .checkbox-group { display: flex; gap: 15px; flex-wrap: wrap; width: 300px; }
         .captcha-container { margin-left: 120px; }
-        .buttons { margin-left: 120px; margin-top: 20px; }
-        button { padding: 5px 15px; cursor: pointer; }
+        .buttons,a { margin-left: 120px; margin-top: 20px; }
+        button,a { padding: 5px 15px; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -37,6 +37,21 @@
             <label for="confirm_passowrd">Password</label>
             <input type="password" id="confirm_passowrd" name="confirm_passowrd">
         </div>
+
+
+        <div class="form-group">
+                <label for="room">Choose a room:</label>
+                <select name="room" id="room">
+                        <option value="">--Please choose an option--</option>
+                        <option value="cloud">cloud</option>
+                        <option value="Application1">Application1</option>
+                        <option value="Application2">Application2</option>
+                </select>
+        </div>
+        
+
+
+
         <div class="form-group">
             <label for="ext">EXT</label>
             <input type="text" id="ext" name="ext">
@@ -44,7 +59,7 @@
 
         <div class="form-group">
             <label for="profile_pic">profile pic</label>
-            <input type="image" id="profile_pic" name="profile_pic">
+            <input type="file" id="profile_pic" name="profile_pic">
         </div>
         
 
@@ -53,6 +68,7 @@
         <div class="buttons">
             <button type="submit">Submit</button>
             <button type="reset">Reset</button>
+            <a href="login.html">login</a>
         </div>
 
     </form>
