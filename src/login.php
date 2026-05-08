@@ -1,15 +1,29 @@
 <?php
+  define("DB_HOST", "db");
+  define("DB_USER", "root");
+  define("DB_PASSWORD","root");
+  define("DB_DATABASE", "lab4db");
+  define("DB_PORT",3306);
   function get_user($email){
-        if(file_exists("users.txt")){
-            $file = file("users.txt");
-            foreach($file as $line){
-                    $user = json_decode($line,true); 
-                    if ($user["email"]===$email){
-                        return $user;
-                    }
-            }
+        $sql_select_statment = "SELECT * FROM users WHERE email = ?";
+        $conn = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_DATABASE, DB_PORT);
+        if (mysqli_connect_errno()) {
+            trigger_error(mysqli_connect_error());
+            echo "Failed to connect to MySQL: " . mysqli_connect_error();
+            return false;
         }
-        return null;
+
+        if ($stmt = mysqli_prepare($conn, $sql_select_statment)) {
+            mysqli_stmt_bind_param($stmt, "s", $email);
+            mysqli_stmt_execute($stmt);
+
+            $result = mysqli_stmt_get_result($stmt);
+            $user   = mysqli_fetch_assoc($result);
+        }
+        mysqli_close($conn);
+        mysqli_free_result($result); 
+        mysqli_stmt_close($stmt);   
+        return $user;
     }
   function check_user(){
     if(isset($_POST["email"])&&  filter_var($_POST["email"],FILTER_VALIDATE_EMAIL) ){
@@ -31,7 +45,9 @@
       return false;
     }
     session_start();
-    $_SESSION["user"]=$user;
+    
+    $_SESSION["login"]=true;
+    $_SESSION["user_id"]=$user["id"];
     return true;
   }
   if(check_user()){

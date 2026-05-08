@@ -1,22 +1,48 @@
 <?php
+    define("DB_HOST", "db");
+    define("DB_USER", "root");
+    define("DB_PASSWORD","root");
+    define("DB_DATABASE", "lab4db");
+    define("DB_PORT",3306);
+   
+    function save_to_file($payload){
+        ["name"=>$name,"email"=>$email,"password"=>$password,"room"=>$room,"profile_pic"=>$profile_pic] = $payload;
+        $sql_create_users_table = "CREATE TABLE IF NOT EXISTS users(
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            name VARCHAR(100) NOT NULL,
+            email VARCHAR(100) NOT NULL UNIQUE,
+            password VARCHAR(100) NOT NULL,
+            room VARCHAR(100) NOT NULL,
+            profile_pic VARCHAR(200) NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 
-    function get_last_id(){
-        if(file_exists("users.txt")){
-            $file = file("users.txt");
-            foreach($file as $line){
-                    $user=json_decode($line);  
-            }
-            return $user["id"] ?? 0;
+        )";
+        $sql_insert_user = "INSERT INTO users (name,email,password,room,profile_pic)
+                            VALUES('{$name}','{$email}','{$password}','{$room}','{$profile_pic}')";
+        $conn = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_DATABASE, DB_PORT);
+        if (mysqli_connect_errno()) {
+            trigger_error(mysqli_connect_error());
+            echo "Failed to connect to MySQL: " . mysqli_connect_error();
+            return false;
         }
-        return null;
+        //create table
+        if(!mysqli_query($conn,$sql_create_users_table)){
+            echo "Error: " . mysqli_error($conn);
+            return false;
+        }
+        //insert user
+        if(!mysqli_query($conn,$sql_insert_user)){
+  
+        
+            echo "Error: " . mysqli_error($conn);
+            return false;
+        }
+        mysqli_close($conn);
+        return true;
         
     }
-    function save_to_file($payload){
-        $payload["id"]=get_last_id();
-        $row = json_encode($payload)."\n";
-        file_put_contents("users.txt",$row,FILE_APPEND);
-    }
     function create_user(){
+        
         $email_regex = "/.+@.+\..+/";
         $name_regex = "/^[a-zA-Z]+$/";
         $password_regex ="/^[a-z0-9_]{8}$/";
@@ -75,12 +101,6 @@
             echo "select a room";
             return false;
         }
-        if(isset($_POST["ext"])){
-            $ext = $_POST["ext"];
-        }else{
-            echo  "invalid ext";
-            return false;
-        }
 
         $image = $_FILES['profile_pic'];
         if ($image['size'] > $max_size) {
@@ -114,11 +134,11 @@
         $payload["profile_pic"]=$destination;
         $payload["password"] = $password;
         unset($payload["confirm_password"]);
-        save_to_file($payload);
-        return true;
+        return save_to_file($payload);
+        
     }
     if(create_user()){
-      header('location:login.html',301);
+      header('location:login.html',302);
     }
     
 ?>

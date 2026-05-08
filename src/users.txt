@@ -1,1 +1,0 @@
-{"name":"andrew","email":"andrew@gmail.com","password":"$2y$10$XkwSIk\/IVV\/IUHHeAJB6AOD5IOLIJuDT.LWlFbCr34WQIM1J6FY4y","room":"cloud","ext":"1","profile_pic":"profile_images\/img_69fd6e5154be40.18772057.jpg","id":0}
