@@ -13,8 +13,9 @@
         
     }
     function display($data){
-         if(session_status() === PHP_SESSION_NONE){
+         if(!isset($_SESSION["user"])){
             header('Location:login.html',true,301);
+            return;
         }
         if($data == null){
             echo "<p>FILE NOT FOUND</p>";
@@ -56,5 +57,8 @@
         echo "</table>";
     }
     display(get_data());
-  
+
+    $_SESSION = array();
+    session_destroy();
+    echo session_status();
 ?>
